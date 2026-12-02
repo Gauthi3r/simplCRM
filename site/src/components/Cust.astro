@@ -1,0 +1,31 @@
+---
+// One customer card, drawn in four states for the four tools that share it:
+// 0 read it, 1 a note lands, 2 a follow-up lands, 3 the follow-up is completed.
+interface Props { step: 0 | 1 | 2 | 3; plain?: boolean }
+const { step, plain = false } = Astro.props;
+const tick = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.6 8.4 2.8 2.8 6-6.4"/></svg>`;
+---
+<article class="cust cust--sm">
+  <header class="cust__head">
+    <span class="av av--lg">TF</span>
+    <div class="cust__who"><p class="cust__name">Tomás Ferreira</p><p class="cust__mail">tomas@example.org</p></div>
+    <em class="chip chip--ink">Trial · 2 days left</em>
+  </header>
+  <dl class="kv">
+    <div><dt>Signed up</dt><dd>30 Oct</dd></div>
+    <div><dt>Last active</dt><dd>Yesterday</dd></div>
+  </dl>
+  <ul class="log">
+    {step === 0 && <li class="log__none">No notes yet</li>}
+    {step >= 1 && (
+      <li class:list={["log__item", { "is-new": step === 1 && !plain }]}>
+        <span class="log__k">Note</span><span class="log__v">Wants the import guide</span><span class="log__when">Today</span>
+      </li>
+    )}
+    {step >= 2 && (
+      <li class:list={["log__item", { "is-new": step === 2 && !plain, "is-done": step === 3 }]}>
+        <span class="log__k">{step === 3 ? <i class="done" set:html={tick} /> : "Follow-up"}</span><span class="log__v">Send the import guide</span><span class="log__when">{step === 3 ? "Done" : "Fri 13 Nov"}</span>
+      </li>
+    )}
+  </ul>
+</article>

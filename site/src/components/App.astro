@@ -1,0 +1,143 @@
+---
+// The app itself, drawn in HTML: Home, Growth and Customers. A simplified picture of the real
+// screens, with invented data. The three pills are real tabs.
+import Mark from "./Mark.astro";
+import Cust from "./Cust.astro";
+
+const ic = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.split("|").map((p) => `<path d="${p}"/>`).join("")}</svg>`;
+const screens = [
+  { label: "Home", icon: ic("M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z") },
+  { label: "Growth", icon: ic("M3 17l6-6 4 4 8-8|M15 7h6v6") },
+  { label: "Customers", icon: ic("M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z|M2 21a7 7 0 0 1 14 0|M17 4a4 4 0 0 1 0 8|M22 21a7 7 0 0 0-4-6.3") },
+];
+
+const figs = [
+  { key: "signups7", label: "New sign-ups", when: "7 days", n: "14", sub: "+4 on last week", up: true, spark: "M2 28 L16 24 L30 26 L44 16 L58 19 L72 9 L86 5", end: "86,5", tone: "ink" },
+  { key: "subs7", label: "New subscriptions", when: "7 days", n: "3", sub: "+1 on last week", up: true, spark: "M2 30 L16 30 L30 22 L44 26 L58 14 L72 18 L86 8", end: "86,8", tone: "green" },
+  { key: "paying", label: "Paying customers", when: "today", n: "412", sub: "$12,400 a month · 9 failing" },
+  { key: "trials", label: "Trials ending", when: "next 7 days", n: "6", sub: "4 active · 2 gone quiet" },
+];
+const feed = [
+  { name: "Ada Castillo", mail: "ada@example.com", initials: "AC", chip: "Subscribed · $29", tone: "green", when: "08:42" },
+  { name: "Hugo Okoye", mail: "hugo@example.org", initials: "HO", chip: "Signed up", tone: "line", when: "07:15" },
+  { name: "Mina Moreau", mail: "mina@example.net", initials: "MM", chip: "Signed up", tone: "line", when: "06:50" },
+  { name: "Felix Iyer", mail: "felix@example.com", initials: "FI", chip: "Signed up", tone: "line", when: "06:12" },
+  { name: "Sana Petrov", mail: "sana@example.org", initials: "SP", chip: "Subscribed · $79", tone: "green", when: "Yesterday" },
+];
+const needs = [
+  { tone: "red", title: "Payment failed", sub: "Yusuf Demir · failed yesterday" },
+  { tone: "amber", title: "Gone quiet", sub: "Marit Solberg · quiet for 16 days" },
+  { tone: "ink", title: "Trial ends in 2 days", sub: "Tomás Ferreira · active this week" },
+];
+const running = [
+  { name: "Firebase", note: "644 records" },
+  { name: "Stripe", note: "412 subscriptions" },
+  { name: "Your agent", note: "woken at 09:00" },
+];
+
+// the people who sign up while you watch
+const live = ["Kenji Lund", "Amara Keller", "Leila Novak", "Oskar Jansen", "Chiara Sato", "Dev Halvorsen", "Freya Costa", "Emre Varga"].map((name, n) => ({
+  name,
+  mail: `${name.split(" ")[0].toLowerCase()}@example.${["com", "org", "net"][n % 3]}`,
+  initials: name.split(" ").map((w) => w[0]).join(""),
+}));
+
+const signups = [18, 22, 17, 25, 24, 28, 21, 29, 27, 33, 30, 36];
+const subs = [2, 3, 2, 3, 3, 5, 2, 3, 3, 4, 3, 5];
+const top = Math.max(...signups);
+
+const people = [
+  { name: "Tomás Ferreira", initials: "TF", chip: "Trial · 2 days left", tone: "ink", when: "Yesterday", on: true },
+  { name: "Yusuf Demir", initials: "YD", chip: "Payment failed", tone: "red", when: "3 days ago" },
+  { name: "Marit Solberg", initials: "MS", chip: "Paying · $29", tone: "green", when: "16 days ago" },
+  { name: "Nadia Haddad", initials: "NH", chip: "Paying · $29", tone: "green", when: "Today" },
+  { name: "Lotte Vermeer", initials: "LV", chip: "Trial · day 1", tone: "ink", when: "Today" },
+  { name: "Ibrahim Saleh", initials: "IS", chip: "Signed up", tone: "line", when: "Monday" },
+];
+---
+<div class="app" data-app>
+  <template data-live set:html={JSON.stringify(live)} />
+  <div class="app__bar">
+    <span class="app__logo"><Mark /><span><b>simpl</b>crm</span></span>
+    <div class="app__nav" role="tablist" aria-label="Screens of the app">
+      {screens.map((s, n) => (
+        <button type="button" role="tab" id={`scr-${n}`} aria-controls={`view-${n}`} aria-selected={n === 0 ? "true" : "false"} tabindex={n === 0 ? 0 : -1}><Fragment set:html={s.icon} /><span>{s.label}</span></button>
+      ))}
+    </div>
+    <span class="app__side"><em class="agentchip"><i class="agentchip__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4" /></svg></i>AI Agent Connected</em><span class="av">JS</span></span>
+  </div>
+
+  <div class="view" role="tabpanel" id="view-0" aria-labelledby="scr-0">
+    <p class="view__k">Wednesday 11 November</p>
+    <p class="view__h"><span data-n="signups">3</span> new sign-ups and <span data-n="subs">1</span> new <span data-word>subscription</span> since yesterday. <span class="dim">3 customers need you.</span></p>
+    <div class="figs">
+      {figs.map((f) => (
+        <div class="fig">
+          <p class="fig__top"><span>{f.label}</span><small>{f.when}</small></p>
+          <p class="fig__n"><b data-n={f.key === "signups7" ? "signups" : f.key === "subs7" ? "subs" : f.key}>{f.n}</b>{f.spark && (
+            <svg class={`spark spark--${f.tone}`} width="88" height="36" viewBox="0 0 88 36" aria-hidden="true"><path d={f.spark} /><circle cx={f.end?.split(",")[0]} cy={f.end?.split(",")[1]} r="3" /></svg>
+          )}</p>
+          <p class:list={["fig__sub", { "is-up": f.up }]}>{f.sub}</p>
+        </div>
+      ))}
+    </div>
+    <div class="view__cols">
+      <div class="feed" data-feed>
+        <p class="feed__h"><span>Latest</span><span class="minseg"><i class="on">All</i><i>Sign-ups</i><i>Subscriptions</i></span></p>
+        {feed.map((r) => (
+          <p class="frow"><span class={`av${r.tone === "green" ? " av--green" : ""}`}>{r.initials}</span><span class="frow__who"><b>{r.name}</b><small>{r.mail}</small></span><em class={`chip chip--${r.tone}`}>{r.chip}</em><small class="frow__when">{r.when}</small></p>
+        ))}
+      </div>
+      <div class="view__aside">
+        <div class="needs">
+          <p class="needs__h"><span>Needs you</span><b>{needs.length}</b></p>
+          {needs.map((x) => (<p class="needs__row"><i class={`dot dot--${x.tone}`}></i><span><b>{x.title}</b><small>{x.sub}</small></span></p>))}
+        </div>
+        <div class="runs">
+          <p class="runs__h"><span>Running by itself</span><em>All healthy</em></p>
+          {running.map((x) => (<p class="runs__row"><i class="dot dot--green"></i><b>{x.name}</b><small>{x.note}</small></p>))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" role="tabpanel" id="view-1" aria-labelledby="scr-1" hidden>
+    <p class="view__k">Growth</p>
+    <p class="view__h">412 paying customers, up 38 in twelve weeks. <span class="dim">1 in 8 sign-ups goes on to pay.</span></p>
+    <div class="grow">
+      <div class="panel">
+        <p class="panel__top"><span>Sign-ups and new subscriptions, per week</span><span class="legend"><i class="sq"></i>Sign-ups<i class="sq sq--green"></i>Subscriptions</span></p>
+        <p class="panel__n"><b>310</b> sign-ups · <em>38 subscriptions</em></p>
+        <div class="bars" role="img" aria-label="Twelve weeks of sign-ups and new subscriptions, both rising.">
+          {signups.map((v, n) => (
+            <span class="bars__w" style={`--i:${n}`}><i style={`height:${(v / top) * 100}%`}></i><i class="g" style={`height:${(subs[n] / top) * 100}%`}></i></span>
+          ))}
+        </div>
+        <p class="axis"><span>17 Aug</span><span>14 Sep</span><span>12 Oct</span><span>2 Nov</span></p>
+      </div>
+      <div class="panel">
+        <p class="panel__top"><span>Paying customers</span></p>
+        <p class="panel__big"><b>412</b><em>+38</em></p>
+        <p class="panel__sub">$12,400 a month · 6 cancelled in the period</p>
+        <svg class="area" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+          <path class="area__fill" d="M0 128 L36 124 L72 126 L108 112 L144 108 L180 96 L216 98 L252 80 L288 72 L324 58 L360 52 L400 36 L400 150 L0 150 Z" />
+          <path class="area__line" d="M0 128 L36 124 L72 126 L108 112 L144 108 L180 96 L216 98 L252 80 L288 72 L324 58 L360 52 L400 36" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" role="tabpanel" id="view-2" aria-labelledby="scr-2" hidden>
+    <p class="view__k">Customers</p>
+    <p class="view__h">644 customers. <span class="dim">412 are paying.</span></p>
+    <div class="twopane">
+      <div class="plist">
+        <p class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>Search customers</p>
+        {people.map((r) => (
+          <p class:list={["prow", { "is-on": r.on }]}><span class="av">{r.initials}</span><b>{r.name}</b><em class={`chip chip--${r.tone}`}>{r.chip}</em><small>{r.when}</small></p>
+        ))}
+      </div>
+      <Cust step={2} plain />
+    </div>
+  </div>
+</div>

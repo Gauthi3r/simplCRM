@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url(../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url(../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2); unicode-range: U+0100-02BA; }
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0e7a4d; font-family: Inter; color: #fff; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+.field { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 62% 18%; }
+.plane { position: absolute; left: 86%; top: 56%; display: grid; grid-template-columns: repeat(4, 216px); grid-auto-rows: 124px; gap: 22px; transform-origin: 0 0; transform: rotateX(56deg) rotateZ(-27deg) translate(-50%, -50%); }
+.c { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 40px auto; align-items: center; gap: 0 12px; padding: 16px 18px; border-radius: 22px; background: #fff; color: #0a0a0a; }
+.c b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f7f7f7; font-size: 14px; font-weight: 600; }
+.c span { font-size: 17px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+.c em { grid-column: 1 / -1; justify-self: start; margin-top: 14px; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500; font-style: normal; }
+.p em { background: #0e7a4d; color: #fff; } .p b { background: #e8f5ee; color: #0e7a4d; }
+.t em { background: #0a0a0a; color: #fff; } .n em { box-shadow: inset 0 0 0 1px #dedede; } .f em { background: #fee2e2; color: #b91c1c; }
+.veil { position: absolute; inset: 0; background: linear-gradient(100deg, #0e7a4d 0%, #0e7a4d 50%, rgb(14 122 77 / 0%) 64%); }
+.brand { position: relative; display: flex; align-items: center; gap: 12px; font-size: 30px; letter-spacing: -0.02em; color: rgb(255 255 255 / 62%); }
+.brand b { font-weight: 600; color: #fff; }
+h1 { position: relative; max-width: 640px; font-size: 80px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 500; }
+h1 span { color: rgb(255 255 255 / 58%); }
+p { position: relative; font-size: 24px; color: rgb(255 255 255 / 80%); }
+</style></head><body>
+<div class="field"><div class="plane"><div class="c f"><b>YD</b><span>Yusuf Demir</span><em>Payment failed</em></div><div class="c p"><b>MS</b><span>Marit Solberg</span><em>Paying · $29</em></div><div class="c p"><b>AC</b><span>Ada Castillo</span><em>Paying · $79</em></div><div class="c t"><b>TF</b><span>Tomás Ferreira</span><em>Trial · day 12</em></div><div class="c n"><b>LV</b><span>Lotte Vermeer</span><em>Signed up</em></div><div class="c p"><b>SP</b><span>Sana Petrov</span><em>Paying · $12</em></div><div class="c p"><b>KB</b><span>Kenji Brandt</span><em>Paying · $29</em></div><div class="c t"><b>NN</b><span>Noor Navarro</span><em>Trial · day 3</em></div><div class="c p"><b>HO</b><span>Hugo Okoye</span><em>Paying · $29</em></div><div class="c n"><b>IS</b><span>Ibrahim Saleh</span><em>Signed up</em></div><div class="c p"><b>MM</b><span>Mina Moreau</span><em>Paying · $29</em></div><div class="c p"><b>FI</b><span>Felix Iyer</span><em>Paying · $79</em></div><div class="c p"><b>DB</b><span>Dev Bergstrom</span><em>Paying · $29</em></div><div class="c t"><b>IR</b><span>Ines Rossi</span><em>Trial · day 9</em></div><div class="c p"><b>RL</b><span>Rosa Lindqvist</span><em>Paying · $29</em></div><div class="c n"><b>KS</b><span>Kofi Sato</span><em>Signed up</em></div></div></div><div class="veil"></div>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 28 28"><rect x="2.5" y="5" width="23" height="18" rx="5" fill="#fff"/><rect x="7" y="10.5" width="9" height="2.4" rx="1.2" fill="#0E7A4D"/><rect x="7" y="15.3" width="6" height="2.4" rx="1.2" fill="#0E7A4D" opacity=".55"/><circle cx="20" cy="11.7" r="2.6" fill="#0E7A4D"/></svg><span><b>simpl</b>crm</span></div>
+<h1>The CRM that makes your agents proactive.</h1>
+<p>It fills itself in from your Firebase and Stripe. Open source.</p>
+</body></html>

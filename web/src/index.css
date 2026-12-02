@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * BoardUI is the app's design system (see web/AGENTS.md):
+ *
+ * - styles/theme.css and typography.css are BoardUI's tokens and type ramp,
+ *   as `npx boardui add` wrote them.
+ * - styles/boardui-base.css is the part of BoardUI's globals.css the
+ *   components need; BoardUI's own globals.css is never imported (second
+ *   preflight) and is not kept in the repo.
+ * - styles/brand.css is the CRM brand layer: ink primary, green
+ *   accent ramp, the hairline and tray surfaces, the CRM type sizes, pill
+ *   buttons.
+ *
+ * Use BoardUI's semantic utilities: `text-text-primary`,
+ * `text-text-secondary`, `border-hairline`, `bg-tray`,
+ * `bg-background-primary-default`.
+ */
+@import "./styles/theme.css";
+@import "./styles/typography.css";
+@import "./styles/boardui-base.css";
+@import "./styles/brand.css";
+
+@layer base {
+  /*
+   * A bare `border` draws a hairline, not Tailwind's currentColor, so a
+   * divider never comes out black.
+   */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-hairline);
+  }
+  /*
+   * The scrollbar's room is kept on every page, scrolling or not. A short
+   * page does not scroll and a long one does, and with a classic scrollbar
+   * the content (and the wordmark, the nav pill and the avatar centred on it)
+   * would move sideways by half its width when switching between them. Overlay scrollbars (macOS default, phones) reserve nothing,
+   * so this costs them nothing. `src/components/app-shell.test.tsx` pins it.
+   */
+  html {
+    @apply font-sans;
+    scrollbar-gutter: stable;
+  }
+  /*
+   * The body is white. It is what shows through overscroll bounce, and every
+   * page in the designs sits on white; the tray grey is a card colour.
+   */
+  body {
+    background: var(--color-background-full);
+    color: var(--color-text-primary);
+  }
+  code, kbd, samp, pre {
+    @apply font-mono;
+  }
+}
+
+/*
+ * Application layout only. The BoardUI files above own colour, typography,
+ * radii and elevation; nothing below re-declares any of them.
+ */
+
+@utility pb-safe-nav {
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 1rem);
+}
+
+:root {
+  --nav-height: 4rem;
+}
+
+/*
+ * No `min-width: 320px` here. Measured at a 320px viewport with a classic
+ * 14px scrollbar, that rule is itself the only thing that overflows: the
+ * available width is 306px, every component already fits it, and the floor
+ * forces 14px of horizontal scroll on the exact width this portal is reviewed
+ * at. iOS overlay scrollbars hide the problem; a desktop browser does not.
+ */
+body {
+  min-height: 100dvh;
+  /* The guarantee behind "the page never scrolls sideways". */
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

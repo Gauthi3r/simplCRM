@@ -1,0 +1,136 @@
+/* ---------------------------------------------------------------------------
+ * SimplCRM's brand layer over BoardUI: ink, white and one green, as on the
+ * marketing site.
+ *
+ * Imported by index.css after styles/theme.css and typography.css, so these
+ * win. Everything not named here stays on BoardUI's defaults: neutrals, type
+ * ramp, spacing, interaction states.
+ *
+ * Two decisions:
+ *
+ * 1. **Ink is the primary.** Primary buttons and the active nav item are
+ *    neutral-950 with white text. BoardUI paints its primary button with the
+ *    accent gradient; here the gradient runs ink to ink.
+ * 2. **The accent is green (#0E7A4D at 600) and it only ever means growth,
+ *    paying or healthy.** The BoardUI accent ramp points at it, so a switch
+ *    that is on, the focus ring and the "new" badge pick it up. The ghost and
+ *    link buttons do NOT: a green link would spend the accent on navigation,
+ *    so both are pointed back at ink below.
+ * --------------------------------------------------------------------------- */
+
+@theme {
+  /* Green, built around the brand's #0E7A4D at 600 and #E8F5EE at 50. */
+  --color-accent-50:  #e8f5ee;
+  --color-accent-100: #d0eadc;
+  --color-accent-200: #a5d6bb;
+  --color-accent-300: #71bc94;
+  --color-accent-400: #3f9f6f;
+  --color-accent-500: #1d8a5a;
+  --color-accent-600: #0e7a4d;
+  --color-accent-700: #0b6440;
+  --color-accent-800: #0a5034;
+  --color-accent-900: #083e29;
+  --color-accent-950: #04261a;
+
+  /* Warnings and failures only. Amber 600 is the dot; 700 is the
+   * text, because #D97706 on white is 3.2:1 and fails body-size contrast. */
+  --color-warning-dot: #d97706;
+  --color-warning-text: #b45309;
+  --color-warning-tint: #fef3c7;
+  --color-danger-dot: #dc2626;
+  --color-danger-text: #dc2626;
+  --color-danger-tint: #fee2e2;
+
+  /* The two surfaces. Hairline is BoardUI's neutral-200 (#EBEBEB), tray is
+   * neutral-100 (#F7F7F7); named here so a screen writes `border-hairline`
+   * and `bg-tray` instead of remembering which stop. */
+  --color-hairline: #ebebeb;
+  --color-tray: #f7f7f7;
+  --color-ink: #0a0a0a;
+  --color-on-ink: #ffffff;
+
+  /* Link-button primary reads these (marked edit in link-button.tsx); its
+   * BoardUI default is accent-600, which would make every link green. */
+  --color-link: #0a0a0a;
+  --color-link-active: #525252;
+
+  /* CRM composite type styles, for sizes BoardUI's ramp does not carry.
+   * Each is registered in utils/cx.ts so tailwind-merge keeps it beside a
+   * colour class. Weights stay at 500: the hierarchy is size and colour, not
+   * heaviness. */
+  --text-crm-headline: 2.25rem;               /* 36 / 44, the page sentence */
+  --text-crm-headline--line-height: 2.75rem;
+  --text-crm-headline--letter-spacing: -0.03em;
+  --text-crm-headline--font-weight: 500;
+  --text-crm-headline-phone: 1.625rem;        /* 26 / 32 below 768px */
+  --text-crm-headline-phone--line-height: 2rem;
+  --text-crm-headline-phone--letter-spacing: -0.03em;
+  --text-crm-headline-phone--font-weight: 500;
+  --text-crm-figure: 2.5rem;                  /* 40 / 44, stat card numbers */
+  --text-crm-figure--line-height: 2.75rem;
+  --text-crm-figure--letter-spacing: -0.03em;
+  --text-crm-figure--font-weight: 500;
+  --text-crm-section: 1.25rem;                /* 20 / 28 */
+  --text-crm-section--line-height: 1.75rem;
+  --text-crm-section--letter-spacing: -0.01em;
+  --text-crm-section--font-weight: 500;
+  --text-crm-section-sm: 1rem;                /* 16 / 24 */
+  --text-crm-section-sm--line-height: 1.5rem;
+  --text-crm-section-sm--letter-spacing: 0;
+  --text-crm-section-sm--font-weight: 500;
+}
+
+:root {
+  /* Inter, self-hosted through @fontsource-variable/inter (index.css). This is
+   * the hook theme.css's --font-sans reads; no font CDN request is made. */
+  --font-inter: "Inter Variable";
+
+  /* Primary button: ink, not the accent gradient. A two-stop gradient is kept
+   * so the button keeps BoardUI's slight top light. */
+  --gradient-button-primary-default:  linear-gradient(180deg, var(--color-neutral-800) 0%, var(--color-neutral-950) 100%);
+  --gradient-button-primary-hover:    linear-gradient(180deg, var(--color-neutral-700) 0%, var(--color-neutral-900) 100%);
+  --gradient-button-primary-active:   linear-gradient(180deg, var(--color-neutral-950) 0%, var(--color-black) 100%);
+
+  /* Ghost button: a neutral wash with ink text. BoardUI's is accent-100 with
+   * accent-700 text, which would put green on every secondary action.
+   * In :root, not @theme: theme.css binds these in its own :root block. */
+  --color-button-ghost-background:          var(--color-neutral-100);
+  --color-button-ghost-hover:               var(--color-neutral-200);
+  --color-button-ghost-active:              var(--color-neutral-300);
+  --color-button-ghost-disabled:            var(--color-neutral-100);
+  --color-button-ghost-foreground:          var(--color-neutral-950);
+  --color-button-ghost-disabled-foreground: var(--color-neutral-400);
+
+  /* Focus ring: green 600 is 5.4:1 on white, comfortably over 3:1. */
+  --color-border-focus-ring: var(--color-accent-600);
+
+  /* Status dots (status-dot.tsx): the green dot is the accent. */
+  --color-status-dot-green-halo: var(--color-accent-50);
+}
+
+.dark {
+  --color-border-focus-ring: var(--color-accent-400);
+  --gradient-button-primary-default:  linear-gradient(180deg, var(--color-neutral-100) 0%, var(--color-white) 100%);
+  --gradient-button-primary-hover:    linear-gradient(180deg, var(--color-neutral-200) 0%, var(--color-neutral-100) 100%);
+  --gradient-button-primary-active:   linear-gradient(180deg, var(--color-neutral-300) 0%, var(--color-neutral-200) 100%);
+  --color-button-ghost-background:    var(--color-neutral-800);
+  --color-button-ghost-hover:         var(--color-neutral-700);
+  --color-button-ghost-active:        var(--color-neutral-600);
+  --color-button-ghost-foreground:    var(--color-neutral-50);
+  --color-link: var(--color-neutral-50);
+  --color-link-active: var(--color-neutral-300);
+}
+
+/* The page headline drops to 26/32 on a phone. One class, so a screen cannot
+ * forget the breakpoint. */
+@utility text-crm-headline-responsive {
+  font-size: var(--text-crm-headline-phone);
+  line-height: var(--text-crm-headline-phone--line-height);
+  letter-spacing: var(--text-crm-headline-phone--letter-spacing);
+  font-weight: 500;
+  @media (width >= 48rem) {
+    font-size: var(--text-crm-headline);
+    line-height: var(--text-crm-headline--line-height);
+    letter-spacing: var(--text-crm-headline--letter-spacing);
+  }
+}

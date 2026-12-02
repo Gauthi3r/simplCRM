@@ -1,0 +1,5 @@
+# SimplCRM is private. Every route needs a signed-in operator, and a customer
+# list is not something to risk in a search index.
+
+User-agent: *
+Disallow: /

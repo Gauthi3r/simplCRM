@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// SimplCRM's collections are server-only: the Cloud Functions read and write
+// them with the Admin SDK, which bypasses these rules, and the web app reaches
+// them only through the crmPortalApi callable. Merge the block below into your
+// own firestore.rules, above any broader match, and deploy your rules as you
+// normally do. SimplCRM never deploys rules itself.
+//
+// List every crm* collection by name rather than relying on a catch-all
+// deny: rules are additive, so a broader allow elsewhere in your file would
+// otherwise open them.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- SimplCRM: begin ----
+    match /crmAccounts/{document=**} { allow read, write: if false; }
+    match /crmBilling/{document=**} { allow read, write: if false; }
+    match /crmNotes/{document=**} { allow read, write: if false; }
+    match /crmFollowUps/{document=**} { allow read, write: if false; }
+    match /crmStats/{document=**} { allow read, write: if false; }
+    match /crmDailyStats/{document=**} { allow read, write: if false; }
+    match /crmWakeUps/{document=**} { allow read, write: if false; }
+    match /crmMcpClients/{document=**} { allow read, write: if false; }
+    match /crmMcpAuthRequests/{document=**} { allow read, write: if false; }
+    match /crmMcpGrants/{document=**} { allow read, write: if false; }
+    match /crmMcpTokens/{document=**} { allow read, write: if false; }
+    // ---- SimplCRM: end ----
+
+    // Your own rules go here.
+  }
+}

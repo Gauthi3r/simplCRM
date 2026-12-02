@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in SimplCRM does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not paste customer data, emails, API keys or
+        webhook URLs. For a security issue, report it privately instead (see SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - functions (projection, portal API, MCP server, wake-up)
+        - web app
+        - marketing site
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error messages
+      description: Redact anything that identifies a customer.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: SimplCRM version or commit
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Node version, Functions region, browser, MCP client.

@@ -1,0 +1,139 @@
+# Contributing to SimplCRM
+
+Thanks for helping. Bug reports, fixes, docs and ideas are all welcome. For anything
+bigger than a small fix, open an issue first so we can agree on the shape before you
+write code.
+
+By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues
+go through [SECURITY.md](SECURITY.md), not public issues.
+
+## The packages
+
+The repository holds three independent npm packages. Each has its own
+`package.json` and lockfile; there is no workspace at the root.
+
+| Folder       | What it is                                                     | Node   |
+| ------------ | -------------------------------------------------------------- | ------ |
+| `functions/` | Firebase Functions codebase `simplcrm` (TypeScript)            | 22.23.4+ |
+| `web/`       | The web app: React 19, Vite, Tailwind 4                        | 22.23.4+ |
+| `site/`      | The marketing site at simplcrm.app (Astro, static)             | 22.23.4+ |
+
+The root `.nvmrc` names the Node version CI uses; run `nvm use` (or your version
+manager's equivalent) in the repository root. Some dependencies refuse older versions
+of Node 22.
+
+## Set up
+
+Developing and testing needs Node and npm only. Two more tools come in when you go
+further:
+
+- **The Firebase CLI** (`npm install -g firebase-tools`) for the Firestore rules suite
+  (`npm run test:emulator` starts the emulator through it) and for deploying to a
+  project of your own.
+- **The Google Cloud CLI** (`gcloud`) only to create Application Default Credentials
+  (`gcloud auth application-default login`), which the two admin scripts in
+  `functions/scripts/` use to reach a real project.
+
+```bash
+git clone https://github.com/Gauthi3r/simplCRM.git
+cd simplCRM
+nvm use
+```
+
+### functions
+
+```bash
+cd functions
+npm install
+npm run typecheck
+npm run lint
+npm test          # builds, then runs the unit tests
+```
+
+Unit tests need no Firebase project, no network and no secrets: domain modules take
+their config, clock and stores as arguments, and the tests pass fakes. The Firestore
+rules suite runs against the emulator (it needs Java) with `npm run test:emulator`; it
+skips itself inside `npm test`.
+
+See [`functions/src/crm/AGENTS.md`](functions/src/crm/AGENTS.md) for the module map and
+the rules the backend design depends on.
+
+### web
+
+```bash
+cd web
+npm install
+npm run dev       # demo mode with invented data, no Firebase needed
+npm run typecheck
+npm run lint
+npm test
+npm run build:fixture
+```
+
+### site
+
+```bash
+cd site
+npm install
+npm run dev       # http://127.0.0.1:4331
+npm run check     # typecheck, build, then the checks on the built page
+```
+
+See [site/README.md](site/README.md) for what the site's checks enforce, and
+[`web/AGENTS.md`](web/AGENTS.md) for the web app's modes and rules.
+
+## Before you open a pull request
+
+Run the checks for every package you touched. CI runs the same commands
+(`.github/workflows/ci.yml`) on every pull request and on pushes to `main`:
+
+- `functions`: `npm run typecheck`, `npm run lint`, `npm test`
+- `web`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build:fixture`
+- `site`: `npm run check`
+
+## Conventions
+
+- **Inject dependencies.** Domain code under `functions/src/crm/` receives its config,
+  clock, Firestore access and Stripe client as arguments. Only `functions/src/index.ts`
+  wires real services together, and it stays a thin shell of exports.
+- **Configuration lives in `functions/src/config.ts`.** A new setting gets a typed field,
+  a doc comment and a safe default there, and a line in
+  [docs/configuration.md](docs/configuration.md).
+- **Do not commit your own configuration values.** In your fork, `config.ts` holds your
+  operator addresses, origin and collections, and that is intended: the file is
+  compiled into the deploy, and changing who can read every customer record should
+  take a commit. In a pull request to this repository, `config.ts` keeps the example
+  values (`you@example.com`, `https://crm.example.com`). Before you commit, run
+  `git diff functions/src/config.ts` and revert any line that is yours, or keep your
+  values on a branch of their own that you never push here. There is deliberately no
+  gitignored local override: TypeScript cannot type-check a file that may be absent,
+  and a missing override would silently fall back to the example values.
+- **Tests sit beside the code.** `foo.ts` is tested in `foo.test.ts` in the same folder.
+  New behaviour comes with a test; a bug fix comes with a test that failed before it.
+- **Keep the API contract in step.** `functions/src/crm/api-types.ts` is the contract for
+  `crmPortalApi`, and `web/src/lib/types.ts` mirrors it. Change both together.
+- **Agents get the web app's powers and no more.** An MCP tool must not do anything an
+  operator cannot do in the web app, and no tool may grant, extend, list or revoke a
+  connection.
+- **No secrets in the repository.** No `.env` files, API keys, webhook URLs or
+  service-account keys. Secrets are Firebase secrets, set with the Firebase CLI.
+- **No customer data in logs.** Log counts and error codes only: never an account id,
+  a name, an email, note text, payment details, a document path, an error message or a
+  stack (a Firestore message can carry a path, and a path an account id). Use
+  `failureSummary` in `functions/src/crm/text.ts` for an unexpected error. The wake-up
+  payload carries account ids and reasons, never names, emails or note text.
+- **Invented example data.** Fixtures and docs use example.com, example.org or
+  example.net, and made-up names.
+- **Small, focused modules and no dead code.** Remove what a change makes unused,
+  including dependencies in `package.json`.
+- **Timeless comments.** A comment says what the code does and why, not when or by whom
+  it was changed. History belongs in commits and `CHANGELOG.md`.
+- **Writing.** British English. No em dashes or en dashes in user-facing copy (UI
+  strings, README, docs, site); use a comma, a period, or " - ".
+
+## Commits and pull requests
+
+- Keep each pull request to one change, with a short description of what and why.
+- Add a line to `CHANGELOG.md` under an "Unreleased" heading if users or forkers will
+  notice the change.
+- The pull request template has the checklist reviewers will look for.

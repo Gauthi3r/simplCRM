@@ -1,0 +1,297 @@
+---
+import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import interExtUrl from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url";
+import monoUrl from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import Mark from "../components/Mark.astro";
+import Cust from "../components/Cust.astro";
+import App from "../components/App.astro";
+import { links, site } from "../config";
+import { beats, nadia, tools, today, counts, latest } from "../data/demo";
+import "../styles/site.css";
+
+const title = "SimplCRM - the CRM that makes your agents proactive";
+const description =
+  "The CRM that makes your agents proactive. It fills itself in from your Firebase and Stripe. Your agents read the same data over MCP and come to you with who needs you. Open source.";
+const origin = site.origin;
+
+const ic = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.split("|").map((p) => `<path d="${p}"/>`).join("")}</svg>`;
+const sections = [
+  { id: "top", label: "Home", icon: ic("M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z") },
+  { id: "mcp", label: "MCP", icon: ic("M9 2.5V8|M15 2.5V8|M6 8h12v3.5a6 6 0 0 1-12 0z|M12 17.5V21.5") },
+  { id: "wake", label: "Proactive", icon: ic("M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z") },
+  { id: "how", label: "How", icon: ic("M20 11a8 8 0 0 0-14.3-4.3L4 8.5|M4 4v4.5h4.5|M4 13a8 8 0 0 0 14.3 4.3L20 15.5|M20 20v-4.5h-4.5") },
+  { id: "data", label: "Data", icon: ic("M12 3 4.5 6v5.5c0 4.4 3 7.7 7.5 9 4.5-1.3 7.5-4.6 7.5-9V6z|m9 12 2.2 2.2L15.5 10") },
+];
+
+const gh = `<svg class="ic-gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg>`;
+const tick = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.6 8.4 2.8 2.8 6-6.4"/></svg>`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${origin}/`} />
+    <meta name="theme-color" content="#0E7A4D" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${origin}/`} />
+    <meta property="og:image" content={`${origin}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${origin}/og.png`} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <style set:html={`
+      @font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(${interUrl}) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(${interExtUrl}) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Geist Mono"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(${monoUrl}) format("woff2"); }
+    `} />
+    <!-- "js" turns the entrances on; if the page script never arrives, "js-late" shows everything anyway -->
+    <script is:inline>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("js-late")},3500)</script>
+  </head>
+  <body>
+    <a class="skip" href="#mcp">Skip to the page</a>
+
+    <!-- the nav: a bar whose logo and button fold into the pill as soon as the page moves -->
+    <header class="nav" data-nav>
+      <a class="nav__logo" href="#top" aria-label="SimplCRM, back to the top"><Mark /><span><b>simpl</b>crm</span></a>
+      <nav class="pill" aria-label="Sections" data-pill>
+        <i class="pill__ind" data-ind></i>
+        <a class="pill__mark" href="#top" aria-label="SimplCRM, back to the top"><Mark /></a>
+        {sections.map((x, n) => (
+          <a class="pill__a" href={`#${x.id}`} data-sec={x.id} aria-current={n === 0 ? "true" : undefined}><Fragment set:html={x.icon} /><span>{x.label}</span></a>
+        ))}
+        <a class="pill__cta" href={links.repo} aria-label="Get it on GitHub"><Fragment set:html={gh} /><span>GitHub</span></a>
+      </nav>
+      <div class="nav__side">
+        <a class="btn btn--white btn--sm" href={links.repo}><Fragment set:html={gh} />Get it on GitHub</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="top">
+        <!-- 1. what it is: the headline, then the app itself, live -->
+        <section class="hero" id="top" data-sky-hero>
+          <div class="hero__copy">
+            <p class="tag"><span class="chip chip--glass"><i></i>Open source</span><span>Runs in your own Firebase project.</span></p>
+            <h1>The CRM that makes your agents proactive.</h1>
+            <p class="lead">It fills itself in from Firebase and Stripe. Your agents read the same data over MCP, and come to you with who needs you.</p>
+            <div class="hero__cta">
+              <a class="btn btn--white" href={links.repo}><Fragment set:html={gh} />Get it on GitHub</a>
+              <a class="btn btn--glass" href="#mcp">See how it works</a>
+            </div>
+          </div>
+          <div class="hero__stage">
+            <p class="hero__hint" aria-hidden="true">Your agents read all of this, over MCP<svg viewBox="0 0 28 34"><path d="M4 3c11 1 17 8 18 24" /><path d="m15.5 21.5 6.700 6 4.300-7.800" /></svg></p>
+            <div class="hero__clip"><App /></div>
+          </div>
+        </section>
+
+        <!-- 2. the same data, for your agent: eight tools, each shown as the answer it gives -->
+        <section class="agent sheet sheet--first" id="mcp" aria-labelledby="mcp-h" data-sky-from>
+          <div class="wrap">
+            <h2 id="mcp-h" class="h2" data-rise>What you see, your agent reads. <span>Every number and record, over MCP.</span></h2>
+            <div class="desk" data-desk data-rise>
+              <div class="desk__list" role="tablist" aria-label="Tools" aria-orientation="vertical">
+                {tools.map((t, n) => (
+                  <button type="button" role="tab" id={`tool-${n}`} aria-controls={`out-${n}`} aria-selected={n === 1 ? "true" : "false"} tabindex={n === 1 ? 0 : -1} class="tool">
+                    <code>{t.name}</code><span class={`rw rw--${t.kind}`}>{t.kind}</span>
+                  </button>
+                ))}
+              </div>
+              <div class="desk__outs">
+                {tools.map((t, n) => (
+                  <div class="out" role="tabpanel" id={`out-${n}`} aria-labelledby={`tool-${n}`} hidden={n !== 1}>
+                    <p class="out__q">{t.ask}</p>
+                    <p class="out__call"><code>{t.call}</code><i class="ok" set:html={tick} /></p>
+                    <div class="out__view">
+                      {t.view === "status" && (
+                        <div class="status">
+                          <p class="status__big"><i></i>Fresh</p>
+                          <dl class="kv"><div><dt>Records</dt><dd>644</dd></div><div><dt>Stale</dt><dd>0</dd></div><div><dt>Sources</dt><dd>Firebase, Stripe</dd></div></dl>
+                        </div>
+                      )}
+                      {t.view === "today" && (
+                        <div class="needs">
+                          <p class="needs__h"><span>Needs you</span><b>{today.needsYou.length}</b></p>
+                          {today.needsYou.map((x) => (<p class="needs__row"><i class={`dot dot--${x.tone}`}></i><span><b>{x.title}</b><small>{x.sub}</small></span></p>))}
+                          <p class="needs__h"><span>Today</span><b>{today.today.length}</b></p>
+                          {today.today.map((x) => (<p class="needs__row"><i class={`dot dot--${x.tone}`}></i><span><b>{x.title}</b><small>{x.sub}</small></span></p>))}
+                          <p class="needs__foot">{today.recent}</p>
+                        </div>
+                      )}
+                      {t.view === "count" && (
+                        <div class="stats">
+                          {counts.map((x) => (<p class={`stat stat--${x.tone}`}><span>{x.label}</span><b data-count={x.n}>{x.n}</b></p>))}
+                        </div>
+                      )}
+                      {t.view === "list" && (
+                        <div class="rows">
+                          {latest.map((x) => (
+                            <p class="row"><span class="av">{x.initials}</span><b>{x.name}</b><em class={`chip chip--${x.tone}`}>{x.chip}</em><small>{x.when}</small></p>
+                          ))}
+                        </div>
+                      )}
+                      {t.view === "customer" && <Cust step={t.step ?? 0} />}
+                    </div>
+                    {t.note && <p class="out__note">{t.note}</p>}
+                  </div>
+                ))}
+              </div>
+              <p class="desk__note">Example answers</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. so the agent can go first: the morning, in three small pictures -->
+      <section class="wake sheet" id="wake" aria-labelledby="wake-h">
+        <div class="wrap">
+          <h2 id="wake-h" class="h2" data-rise>So your agent comes to you first. <span>It is woken every morning with who needs you.</span></h2>
+          <ol class="loop" data-rise>
+            <li class="loop__step">
+              <div class="loop__pic" aria-hidden="true"><span class="clock">09:00</span><span class="hop"><em>SimplCRM</em><i></i><em class="hop__to">Your agent</em></span></div>
+              <h3>It wakes your agent.</h3>
+              <p>Nobody has to open a chat.</p>
+            </li>
+            <li class="loop__step">
+              <div class="loop__pic" aria-hidden="true"><code>crm_today()</code><span class="why"><em><i class="dot dot--red"></i>Payment failed</em><em><i class="dot dot--amber"></i>Gone quiet</em><em><i class="dot dot--ink"></i>Trial ending</em><em><i class="dot dot--green"></i>Follow-up due</em></span></div>
+              <h3>Your agent reads the list.</h3>
+              <p>Who needs you, already worked out.</p>
+            </li>
+            <li class="loop__step">
+              <div class="loop__pic" aria-hidden="true"><p class="say"><span>Morning. Yusuf's payment failed, Marit has gone quiet, and Tomás's trial ends in 2 days.</span><small>Your agent · 09:01</small></p></div>
+              <h3>You hear about it first.</h3>
+              <p>Then it sets the follow-up.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. where the data comes from: one record, filled in by Firebase, then by Stripe -->
+      <section class="how sheet" id="how" aria-labelledby="how-h">
+        <div class="wrap">
+          <h2 id="how-h" class="h2" data-rise>It fills itself in. <span>Straight from your Firebase and Stripe.</span></h2>
+          <div class="film" data-film>
+            <ol class="film__beats">
+              {beats.map((b) => (
+                <li class="beat" data-beat-step>
+                  <span class="beat__n">{b.n}</span>
+                  <h3>{b.title}</h3>
+                  <p>{b.line}</p>
+                </li>
+              ))}
+            </ol>
+            <div class="film__stick">
+              <div class="stage" data-stage data-beat="3" role="img" aria-label={`The record of ${nadia.name}, an example customer. Firebase fills in who she is and when she signed up. Stripe fills in what she pays. Every customer gets one record like it.`}>
+                <div class="src">
+                  <span class="src__chip src__chip--fb"><img src="/icons/firebase.svg" alt="" width="13" height="17" />Firebase</span>
+                  <span class="src__chip src__chip--st"><img src="/icons/stripe.svg" alt="" width="38" height="16" /></span>
+                </div>
+                <div class="wires"><i class="wire wire--fb"></i><i class="wire wire--st"></i></div>
+                <div class="deck">
+                  <i class="ghost ghost--a"></i><i class="ghost ghost--b"></i>
+                  <article class="cust">
+                    <header class="cust__head">
+                      <span class="av av--lg"><b class="v v--fb">{nadia.initials}</b></span>
+                      <div class="cust__who"><p class="cust__name"><span class="v v--fb">{nadia.name}</span></p><p class="cust__mail"><span class="v v--fb" style="--i:1">{nadia.email}</span></p></div>
+                      <span class="swap"><em class="chip chip--line swap__a">Signed up</em><em class="chip chip--green swap__b">Paying · $29</em></span>
+                    </header>
+                    <dl class="kv">
+                      <div><dt><i class="dot dot--fb"></i>Signed up</dt><dd><span class="v v--fb" style="--i:2">4 Oct</span></dd></div>
+                      <div><dt><i class="dot dot--fb"></i>Last active</dt><dd><span class="v v--fb" style="--i:3">Today</span></dd></div>
+                      <div><dt><i class="dot dot--st"></i>Plan</dt><dd><span class="v v--st" style="--i:1">$29 a month</span></dd></div>
+                      <div><dt><i class="dot dot--st"></i>Paying since</dt><dd><span class="v v--st" style="--i:2">18 Oct</span></dd></div>
+                    </dl>
+                  </article>
+                </div>
+                <p class="others"><span class="others__av"><i>YD</i><i>MS</i><i>TF</i><i>LV</i></span><span>644 customers, 644 records</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="tail">
+        <!-- 5. why it is safe to plug in: three small pictures -->
+        <section class="safe sheet sheet--last" id="data" aria-labelledby="data-h" data-sky-to>
+          <div class="wrap">
+            <h2 id="data-h" class="h2" data-rise>Your data stays put. <span>It runs inside your own Firebase project.</span></h2>
+            <div class="bento">
+              <figure class="tile tile--map" data-rise>
+                <div class="map" role="img" aria-label="Inside your Firebase project, SimplCRM reads your users and writes its own notes. Stripe sits outside and is only read. Your agent sits outside too and gets in only after you approve it.">
+                  <span class="node node--stripe"><img src="/icons/stripe.svg" alt="" width="44" height="18" /></span>
+                  <span class="mwire mwire--v mwire--stripe"><em>reads</em></span>
+                  <span class="map__box"><span class="map__label"><img src="/icons/firebase.svg" alt="" width="11" height="15" />your <span class="map__long">Firebase </span>project</span></span>
+                  <span class="node node--data">Your users</span>
+                  <span class="mwire mwire--h mwire--read"><em>reads</em></span>
+                  <span class="node node--crm"><Mark />SimplCRM</span>
+                  <span class="mwire mwire--h mwire--write"><em>writes</em></span>
+                  <span class="node node--own">Its notes</span>
+                  <span class="mwire mwire--v mwire--agent"><em class="gate">you approve</em></span>
+                  <span class="node node--agent">Your agent</span>
+                </div>
+                <figcaption><h3>No server. No account.</h3></figcaption>
+              </figure>
+
+              <figure class="tile tile--perm" data-rise>
+                <table class="perm">
+                  <thead><tr><th scope="col"><span class="vh">Data</span></th><th scope="col">read</th><th scope="col">write</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Your users</th><td><i class="yes"></i><span class="vh">yes</span></td><td><i class="no"></i><span class="vh">no</span></td></tr>
+                    <tr><th scope="row">Stripe</th><td><i class="yes"></i><span class="vh">yes</span></td><td><i class="no"></i><span class="vh">no</span></td></tr>
+                    <tr><th scope="row">Notes</th><td><i class="yes"></i><span class="vh">yes</span></td><td>add only</td></tr>
+                    <tr><th scope="row">Follow-ups</th><td><i class="yes"></i><span class="vh">yes</span></td><td>add, complete</td></tr>
+                  </tbody>
+                </table>
+                <figcaption><h3>It only reads what is yours.</h3></figcaption>
+              </figure>
+
+              <figure class="tile tile--ok" data-rise>
+                <div class="consent" aria-hidden="true">
+                  <p class="consent__t">An agent wants to connect</p>
+                  <span class="consent__btn"><span class="consent__go">Approve</span><span class="consent__done"><Fragment set:html={tick} />Connected</span></span>
+                  <svg class="consent__cur" viewBox="0 0 20 20"><path d="M4 2.5 15.5 10l-5 1.2L8 16z" /></svg>
+                </div>
+                <figcaption><h3>Agents get in when you approve.</h3></figcaption>
+              </figure>
+            </div>
+            <p class="fine" data-rise>Your agent's provider sees what your agent reads.</p>
+          </div>
+        </section>
+
+        <!-- 6. the one thing to do, under the evening sky -->
+        <footer class="close" id="follow" data-sky-close>
+          <div class="close__in">
+            <div class="close__copy">
+              <p class="close__line">Make your agents proactive. <span>Open source, and yours to run.</span></p>
+              <ol class="steps"><li><b>1</b>Clone it</li><li><b>2</b>Deploy it to your Firebase project</li><li><b>3</b>Approve your agent</li></ol>
+              <a class="btn btn--white" href={links.repo}><Fragment set:html={gh} />Get it on GitHub</a>
+            </div>
+            <p class="close__word" aria-hidden="true"><b>simpl</b>crm</p>
+            <div class="foot">
+              <ul>
+                <li><a href={links.repo}>GitHub</a></li>
+                {sections.slice(1).map((x) => (<li><a href={`#${x.id}`}>{x.label}</a></li>))}
+              </ul>
+              <p>A project by <a href={links.author}>Gauthier</a></p>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      import "../scripts/page.ts";
+    </script>
+  </body>
+</html>
