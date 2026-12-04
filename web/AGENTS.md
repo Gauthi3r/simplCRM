@@ -15,6 +15,7 @@ npm run lint           # oxlint
 npm test               # vitest, demo mode, TZ=UTC
 npm run build:fixture  # typecheck, then the demo build in dist/
 npm run build          # production build; needs .env.production.local
+npm run screenshots    # after build:fixture: README images into ../docs/images
 ```
 
 ## Modes
@@ -35,6 +36,32 @@ refuses anything else, including Vite's default `development`):
 
 `VITE_BASE` (optional) serves the app under a sub-path, for example
 `VITE_BASE=/demo/ npm run build:fixture`. The router reads the same base.
+
+The fixture build is also hosted on its own at demo.simplcrm.app, a Vercel
+project with root directory `web`; `vercel.json` sets the build, the rewrites
+and the headers. Settings and checks: [`docs/demo.md`](../docs/demo.md). In
+fixture mode a dismissible notice (`src/fixtures/toolbar.tsx`) says the data
+is invented and links the repository.
+
+## Screenshots
+
+`scripts/screenshots.mjs` serves `dist/` on 127.0.0.1 and drives headless
+Chrome (device scale 2, WebP) with no extra dependency. After
+`npm run build:fixture`:
+
+- `npm run screenshots` rewrites the README images in `docs/images/` (Home, a
+  customer open, Growth, Connect at 1280 by 860).
+- `npm run screenshots -- --review <dir>` captures every screen at 390px and
+  1440px, full page, for a design or accessibility pass.
+
+Set `CHROME_PATH` when Chrome is not in a usual place.
+
+## Bundle
+
+Each screen is a lazy chunk (`src/app.tsx`) and `vite.config.ts` names vendor
+chunks (React, React Aria, Motion, Recharts, Firebase). The charts chunk loads
+with Growth only. Keep the first load free of it: after a change, check that
+`dist/index.html` does not preload `vendor-charts`.
 
 ## The client seam
 
