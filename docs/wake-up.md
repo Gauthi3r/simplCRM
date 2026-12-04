@@ -125,6 +125,9 @@ A receiver must:
 3. Answer `2xx` quickly, then start the agent run. A slow answer risks the 15-second
    timeout, which SimplCRM records as `unknown` and does not retry.
 
+[`examples/wake-up-receiver/`](../examples/wake-up-receiver/) is a receiver that does
+these three things in one dependency-free Node file.
+
 A prompt for the run, to adapt:
 
 ```
