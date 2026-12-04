@@ -4,6 +4,24 @@ All notable changes to SimplCRM are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- A hosted demo of the web app with sample data (`web/vercel.json`,
+  [docs/demo.md](docs/demo.md)), with a dismissible notice that the data is invented.
+- Screenshots in the README, regenerated with `npm run screenshots` in `web/`.
+- Root scripts: `npm run check` (and `check:functions`, `check:web`, `check:site`),
+  `npm run demo` and `npm run setup`. The root is still not a workspace.
+- Page titles for every screen of the web app.
+- [`examples/wake-up-receiver/`](examples/wake-up-receiver/): a dependency-free
+  receiver for the morning wake-up.
+
+### Changed
+
+- The web app loads each screen on demand and splits its vendor code, so the first
+  load no longer carries the charts library.
+
 ## [0.1.0] - 2026-12-01
 
 The first public release.

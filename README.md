@@ -2,11 +2,29 @@
 
 **The CRM that makes your agents proactive.**
 
-![SimplCRM: the CRM that makes your agents proactive](site/public/og.png)
-
 SimplCRM builds one record per customer from your own Firebase and Stripe, hands that
 data to your agent over MCP, and wakes the agent every morning with who needs you.
 It runs inside your Firebase project. [simplcrm.app](https://simplcrm.app)
+
+**[Open the live demo](https://demo.simplcrm.app)** (sample data, nothing to sign up
+for), or run it locally with `npm run setup && npm run demo`.
+
+![SimplCRM Home: what changed since yesterday and who needs you](docs/images/home.webp)
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/customers.webp" alt="Customers, with one customer's record, follow-ups and notes open"></td>
+    <td width="33%"><img src="docs/images/growth.webp" alt="Growth: sign-ups, subscriptions and paying customers over twelve weeks"></td>
+    <td width="33%"><img src="docs/images/connect.webp" alt="Connect: approving an agent's access to the CRM"></td>
+  </tr>
+  <tr>
+    <td align="center">Customers</td>
+    <td align="center">Growth</td>
+    <td align="center">Approving an agent</td>
+  </tr>
+</table>
+
+Every name and address in the screenshots and the demo is invented.
 
 - **MCP-first.** An MCP server is the main interface. Your agent reads customers,
   the attention list and revenue, and writes notes and follow-ups.
@@ -77,10 +95,12 @@ More in [docs/architecture.md](docs/architecture.md).
 The web app has a demo mode with invented data. It needs no Firebase project.
 
 ```bash
-cd web
-npm install
-npm run dev
+npm run setup   # npm ci in each package
+npm run demo    # the web app on 127.0.0.1, signed in, sample data
 ```
+
+The same build is hosted at [demo.simplcrm.app](https://demo.simplcrm.app); see
+[docs/demo.md](docs/demo.md).
 
 ### Deploy it to your Firebase project
 
@@ -153,7 +173,9 @@ functions/            Firebase Functions codebase "simplcrm" (TypeScript, Node 2
   scripts/            set-admin-claim.mjs, rebuild-projections.mjs
 web/                  the web app (React 19, Vite, Tailwind 4)
 site/                 the marketing site at simplcrm.app (Astro)
-docs/                 setup, configuration, MCP, architecture, wake-up
+docs/                 setup, configuration, MCP, architecture, wake-up, demo
+examples/             a wake-up receiver in one dependency-free file
+package.json          root scripts only: check, demo, setup (not a workspace)
 firebase.json         functions codebase + Hosting target "crm"
 firestore.rules.example   deny block to merge into your rules
 firestore.indexes.json    TTL policies for the OAuth records, to merge into yours (required)
