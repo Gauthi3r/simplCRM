@@ -25,11 +25,13 @@ import { getFirestore, type Firestore } from "firebase-admin/firestore";
 
 import { EMULATOR_TEST_CONFIG, EMULATOR_TEST_ORIGIN, EMULATOR_TEST_PROJECT } from "../emulator-config";
 
-/** False, or the reason to skip: the suite needs the emulators `npm run test:e2e` starts. */
+/**
+ * False, or the reason to skip: the suite needs the emulators `npm run test:e2e`
+ * starts. Keyed on the project id alone, so that inside that run a missing
+ * emulator fails loudly in `connect` rather than skipping quietly.
+ */
 export const skipUnlessEmulated: false | string =
-  process.env.FIREBASE_EMULATOR_HUB !== undefined && process.env.GCLOUD_PROJECT === EMULATOR_TEST_PROJECT
-    ? false
-    : "needs the emulators: npm run test:e2e";
+  process.env.GCLOUD_PROJECT === EMULATOR_TEST_PROJECT ? false : "needs the emulators: npm run test:e2e";
 
 export const OPERATOR_EMAIL = EMULATOR_TEST_CONFIG.operatorEmails[0];
 /** On the operator list, but set up in each test to fail one other check. */
