@@ -31,8 +31,10 @@ cd web && npm run typecheck && npm run lint && npm test && npm run build:fixture
 cd site && npm run check
 ```
 
-`functions` also has `npm run test:emulator` for the Firestore rules suite (needs the
-emulator and Java). `web` runs in demo mode (`npm run dev`) with no Firebase.
+`functions` also has two emulator suites (they need the Firebase CLI and Java 21, and CI
+runs both): `npm run test:emulator` for the Firestore rules and `npm run test:e2e`, which
+loads the real `src/index.ts` in the Functions emulator and drives it over HTTP. `web`
+runs in demo mode (`npm run dev`) with no Firebase.
 
 ## Rules that do not bend
 

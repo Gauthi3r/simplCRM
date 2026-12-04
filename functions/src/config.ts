@@ -267,11 +267,23 @@ function isValidTimeZone(timeZone: string): boolean {
   }
 }
 
+/** Hosts `allowLoopbackOrigin` accepts over plain http. */
+const LOOPBACK_HOSTS: ReadonlySet<string> = new Set(["127.0.0.1", "localhost"]);
+
+export type ConfigCheckOptions = {
+  /**
+   * Accept a plain-http loopback `mcp.origin` such as `http://127.0.0.1:5055`.
+   * Only the emulator test configuration (`./emulator-config`) is checked
+   * with this on: a deployed origin is always https.
+   */
+  allowLoopbackOrigin?: boolean;
+};
+
 /**
  * Every reason this configuration cannot be deployed, as sentences for the
  * person editing it. Empty means ready. Pure, so it is tested directly.
  */
-export function configProblems(candidate: SimplCrmConfig): string[] {
+export function configProblems(candidate: SimplCrmConfig, options: ConfigCheckOptions = {}): string[] {
   const problems: string[] = [];
 
   if (candidate.operatorEmails.length === 0) {
@@ -351,7 +363,9 @@ export function configProblems(candidate: SimplCrmConfig): string[] {
     problems.push(`mcp.origin "${candidate.mcp.origin}" is not a URL.`);
   }
   if (origin !== null) {
-    if (origin.protocol !== "https:" || origin.origin !== candidate.mcp.origin) {
+    const loopback =
+      options.allowLoopbackOrigin === true && origin.protocol === "http:" && LOOPBACK_HOSTS.has(origin.hostname);
+    if ((origin.protocol !== "https:" && !loopback) || origin.origin !== candidate.mcp.origin) {
       problems.push(`mcp.origin must be a bare https origin with no path or trailing slash, such as "https://crm.example.com".`);
     } else if (candidate.mcp.origin === EXAMPLE_ORIGIN) {
       problems.push(`mcp.origin is still the example "${candidate.mcp.origin}". Put the address your web app is served on.`);

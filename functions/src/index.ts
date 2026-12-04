@@ -1,8 +1,8 @@
 /**
  * SimplCRM's deployment shell: every Cloud Function it deploys, and nothing
  * else. What each one decides lives under `./crm`, dependency-injected and
- * unit tested; this file reads `./config`, binds secrets, and wires the
- * production adapters together.
+ * unit tested; this file reads the configuration (`./runtime-config`), binds
+ * secrets, and wires the production adapters together.
  *
  * Deployed as its own Functions codebase (`simplcrm` in `firebase.json`), so
  * `firebase deploy --only functions:simplcrm` never touches the host
@@ -35,7 +35,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import * as functionsV1 from "firebase-functions/v1";
 import Stripe from "stripe";
 
-import { config, configProblems } from "./config";
+import { configProblems } from "./config";
 import { activityTimestamp, activityUidOf, createCrmProjector, profileChangeMatters } from "./crm/accounts";
 import { dispatchCrmApi, type CrmApiDependencies } from "./crm/api";
 import { createProductionBackfillDependencies, runCrmBackfill } from "./crm/backfill";
@@ -56,12 +56,15 @@ import { createProductionStatusStore } from "./crm/status";
 import { createProductionCrmReadStore } from "./crm/store";
 import { dateKey } from "./crm/time";
 import { createProductionCrmWakeUpDependencies, runCrmWakeUp } from "./crm/wake-up";
+import { config, emulatorTest } from "./runtime-config";
 
 export { eraseCrmAccount };
 
 // A deploy with the example configuration would ship a CRM nobody can sign
-// in to, so the code refuses to load until `src/config.ts` is filled in.
-const problems = configProblems(config);
+// in to, so the code refuses to load until `src/config.ts` is filled in. The
+// end-to-end suite's own configuration is checked too, with its loopback
+// origin allowed (`./emulator-config`).
+const problems = configProblems(config, { allowLoopbackOrigin: emulatorTest });
 if (problems.length > 0) {
   throw new Error(`SimplCRM: edit functions/src/config.ts first.\n- ${problems.join("\n- ")}`);
 }

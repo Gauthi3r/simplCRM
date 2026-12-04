@@ -10,6 +10,6 @@
 
 import { setGlobalOptions } from "firebase-functions/v2";
 
-import { config } from "./config";
+import { config } from "./runtime-config";
 
 setGlobalOptions({ region: config.region, maxInstances: 10 });
