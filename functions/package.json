@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.contract.json",
     "lint": "eslint --max-warnings=0 src scripts contract",
     "test": "npm run build && node --test \"lib/**/*.test.js\"",
-    "test:emulator": "npm run build && firebase emulators:exec --config ../firebase.json --project demo-simplcrm --only firestore \"node --test --test-concurrency=1 'lib/**/*.emulator.test.js'\""
+    "test:emulator": "npm run build && firebase emulators:exec --config ../firebase.json --project demo-simplcrm --only firestore \"node --test --test-concurrency=1 'lib/**/*.emulator.test.js'\"",
+    "test:e2e": "npm run build && firebase emulators:exec --config ../firebase.json --project demo-simplcrm-e2e --only auth,firestore,functions \"node --test --test-concurrency=1 'lib/e2e/*.e2e.test.js'\""
   },
   "dependencies": {
     "firebase-admin": "^13.0.2",

@@ -106,4 +106,17 @@ describe("configProblems", () => {
       assert.equal(configProblems(filledIn({ mcp: { ...config.mcp, origin } })).length, 1, origin);
     }
   });
+
+  it("refuses a plain-http loopback origin unless the emulator check allows it", () => {
+    for (const origin of ["http://127.0.0.1:5055", "http://localhost:5055"]) {
+      const candidate = filledIn({ mcp: { ...config.mcp, origin } });
+      assert.equal(configProblems(candidate).length, 1, origin);
+      assert.deepEqual(configProblems(candidate, { allowLoopbackOrigin: true }), [], origin);
+    }
+    // The allowance covers loopback hosts over http, bare, and nothing else.
+    for (const origin of ["http://crm.example.org", "http://127.0.0.1:5055/", "http://10.0.0.1:5055", "ftp://127.0.0.1"]) {
+      const candidate = filledIn({ mcp: { ...config.mcp, origin } });
+      assert.equal(configProblems(candidate, { allowLoopbackOrigin: true }).length, 1, origin);
+    }
+  });
 });
