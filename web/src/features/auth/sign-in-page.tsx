@@ -18,8 +18,10 @@ import { errorMessage } from "@/lib/errors";
 import { usePortalClient } from "@/lib/portal-client";
 import { portalKeys } from "@/lib/query-client";
 import { routes } from "@/lib/routes";
+import { usePageTitle } from "@/lib/use-page-title";
 
 export function SignInPage() {
+  usePageTitle("Sign In");
   const client = usePortalClient();
   const queryClient = useQueryClient();
   const [location, navigate] = useLocation();

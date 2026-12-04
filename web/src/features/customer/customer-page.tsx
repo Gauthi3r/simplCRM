@@ -26,6 +26,8 @@ import { useCustomer } from "@/features/customer/use-customer";
 import { useOfflineBoundary } from "@/features/system/offline-page";
 import { errorMessage, isNotFoundError } from "@/lib/errors";
 import { buildCustomerSearch, parseCustomerQuery, routes } from "@/lib/routes";
+import { displayNameFor } from "@/lib/format";
+import { usePageTitle } from "@/lib/use-page-title";
 
 export function CustomerDetail({
   accountId,
@@ -36,6 +38,10 @@ export function CustomerDetail({
 }) {
   const search = useSearch();
   const customer = useCustomer(accountId);
+  const account = customer.data?.account;
+  usePageTitle(
+    account ? displayNameFor(account.displayName, account.currentEmail) : "Customer",
+  );
 
   const [noteOpen, setNoteOpen] = useState(false);
   const [followUpOpen, setFollowUpOpen] = useState(false);

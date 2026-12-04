@@ -10,8 +10,10 @@ import { Link } from "wouter";
 import { ButtonLink } from "@/components/base/buttons/button";
 import { PageHeadline } from "@/components/page";
 import { routes } from "@/lib/routes";
+import { usePageTitle } from "@/lib/use-page-title";
 
 export function NotFoundPage() {
+  usePageTitle("Page Not Found");
   return (
     <div className="flex flex-col items-start gap-6">
       <PageHeadline answer="Page not found." />

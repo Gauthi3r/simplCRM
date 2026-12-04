@@ -56,6 +56,7 @@ import { RunningCard } from "./running-card";
 import { useRevenueStatus } from "./use-revenue-status";
 import { useStatus } from "./use-status";
 import { useToday } from "./use-today";
+import { usePageTitle } from "@/lib/use-page-title";
 
 function datedStat(
   count: DatedCount,
@@ -140,6 +141,7 @@ function Figures({
 }
 
 export function HomePage() {
+  usePageTitle("Home");
   const customers = useCustomers(DEFAULT_CUSTOMER_QUERY);
   const today = useToday();
   const status = useStatus();
