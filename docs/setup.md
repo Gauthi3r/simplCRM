@@ -17,8 +17,8 @@ step 9 touches nothing else in your project.
   versions.
 - **The Firebase CLI** (`firebase-tools`), signed in to an account that can deploy to
   the project: `npm install -g firebase-tools`, then `firebase login`. It creates the
-  Hosting site, sets the secrets, deploys, and runs the optional Firestore emulator
-  tests.
+  Hosting site, sets the secrets, deploys, and runs the optional emulator suites
+  (`npm run test:emulator` and `npm run test:e2e`, which also need Java 21 or later).
 - **The Google Cloud CLI** (`gcloud`), for Application Default Credentials only (next
   item). It is not used to deploy.
 - **Google sign-in enabled in Firebase Authentication.** The web app signs operators

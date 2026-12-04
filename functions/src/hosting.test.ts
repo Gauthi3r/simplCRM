@@ -168,6 +168,15 @@ describe("what a deploy uploads", () => {
       for (const name of TEST_ONLY) {
         assert.doesNotMatch(text, new RegExp(`from "\\./${name}"`), `${file} imports ${name}`);
       }
+      // The end-to-end suite and its harness (`src/e2e/`) are left out whole.
+      if (!file.includes(`${join("src", "e2e")}`)) {
+        assert.doesNotMatch(text, /from "\.{1,2}\/e2e\//, `${file} imports the end-to-end suite`);
+      }
     }
+  });
+
+  it("leaves the end-to-end suite out of the functions upload", () => {
+    const ignore = firebaseJson.functions.find((entry) => entry.codebase === "simplcrm")?.ignore ?? [];
+    assert.ok(ignore.includes("lib/e2e/**"));
   });
 });

@@ -28,9 +28,9 @@ of Node 22.
 Developing and testing needs Node and npm only. Two more tools come in when you go
 further:
 
-- **The Firebase CLI** (`npm install -g firebase-tools`) for the Firestore rules suite
-  (`npm run test:emulator` starts the emulator through it) and for deploying to a
-  project of your own.
+- **The Firebase CLI** (`npm install -g firebase-tools`) and **Java 21 or later** for
+  the two emulator suites (`npm run test:emulator` and `npm run test:e2e` start the
+  emulators through it), and for deploying to a project of your own.
 - **The Google Cloud CLI** (`gcloud`) only to create Application Default Credentials
   (`gcloud auth application-default login`), which the two admin scripts in
   `functions/scripts/` use to reach a real project.
@@ -67,9 +67,36 @@ npm test          # builds, then runs the unit tests
 ```
 
 Unit tests need no Firebase project, no network and no secrets: domain modules take
-their config, clock and stores as arguments, and the tests pass fakes. The Firestore
-rules suite runs against the emulator (it needs Java) with `npm run test:emulator`; it
-skips itself inside `npm test`.
+their config, clock and stores as arguments, and the tests pass fakes.
+
+Two more suites run on the Firebase Emulator Suite, in `demo-` projects that need no
+sign-in and never reach Google Cloud. Both skip themselves inside `npm test`.
+
+```bash
+npm run test:emulator   # Firestore rules: no client can read or write a crm* collection
+npm run test:e2e        # the deployed functions, end to end, over real HTTP
+```
+
+`npm run test:e2e` starts the Auth, Firestore and Functions emulators in the project
+`demo-simplcrm-e2e` and loads the real `src/index.ts`, triggers and all. Inside that
+project only, the functions use the test configuration in `src/emulator-config.ts`
+instead of `src/config.ts`, so the suite runs on a fresh clone with the example values;
+Stripe and the wake-up stay off, so nothing leaves your machine. The suite (`src/e2e/`)
+checks that:
+
+- signing up builds a `crmAccounts` record, a profile write and an activity document
+  update it, and deleting the Auth user erases the record, notes and follow-ups;
+- `crmPortalApi` refuses a signed-out caller and every kind of non-operator, and serves
+  a verified operator with the `crmAdmin` claim;
+- an agent using the official MCP SDK client discovers the server, registers, is
+  approved through the web app's consent step, lists exactly the eight tools, calls
+  them, and is cut off when the connection is revoked. It reaches `crmMcp` through the
+  `firebase.json` rewrites, applied by a small stand-in for Hosting in
+  `src/e2e/harness.ts`;
+- every function the configuration calls for loads, and the daily refresh runs.
+
+A good result ends with `fail 0`. If the emulators cannot start, check
+`java -version` (21 or later) and that ports 4400, 5001, 5055, 8080 and 9099 are free.
 
 See [`functions/src/crm/AGENTS.md`](functions/src/crm/AGENTS.md) for the module map and
 the rules the backend design depends on.
@@ -107,7 +134,8 @@ Run the checks for every package you touched (`npm run check` from the root runs
 them all). CI runs the same commands (`.github/workflows/ci.yml`) on every pull
 request and on pushes to `main`:
 
-- `functions`: `npm run typecheck`, `npm run lint`, `npm test`
+- `functions`: `npm run typecheck`, `npm run lint`, `npm test`, and in a job of its own
+  `npm run test:emulator` and `npm run test:e2e`
 - `web`: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build:fixture`
 - `site`: `npm run check`
 

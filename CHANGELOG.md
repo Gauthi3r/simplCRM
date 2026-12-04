@@ -4,7 +4,7 @@ All notable changes to SimplCRM are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [Unreleased]
 
 ### Added
 
@@ -21,6 +21,10 @@ All notable changes to SimplCRM are listed here. The format follows
 
 - The web app loads each screen on demand and splits its vendor code, so the first
   load no longer carries the charts library.
+- Functions dependencies: `firebase-admin` 14, `firebase-functions` 7 and `stripe` 23,
+  which clears every `npm audit` finding in the deployed dependencies. The Stripe
+  client now pins API version `2026-11-18.endive`; SimplCRM reads no field that
+  version changed. Tooling: ESLint 10 and TypeScript 6.
 
 ## [0.1.0] - 2026-12-01
 

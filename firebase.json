@@ -18,7 +18,8 @@
         "lib/crm/mcp-fixtures.js",
         "lib/crm/mcp-fixtures.js.map",
         "lib/crm/mcp-memory-store.js",
-        "lib/crm/mcp-memory-store.js.map"
+        "lib/crm/mcp-memory-store.js.map",
+        "lib/e2e/**"
       ],
       "predeploy": [
         "npm --prefix \"$RESOURCE_DIR\" run lint",

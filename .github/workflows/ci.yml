@@ -21,8 +21,8 @@ jobs:
       run:
         working-directory: functions
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -32,6 +32,48 @@ jobs:
       - run: npm run lint
       - run: npm test
 
+  emulator:
+    name: emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+      # The Firestore emulator is a Java program.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Resolve the Firebase CLI version
+        id: firebase-tools
+        run: echo "version=$(npm view firebase-tools version)" >> "$GITHUB_OUTPUT"
+      # The emulator downloads belong to a CLI release, so they are cached per release.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ steps.firebase-tools.outputs.version }}
+          restore-keys: firebase-emulators-
+      - name: Install the Firebase CLI
+        env:
+          FIREBASE_TOOLS_VERSION: ${{ steps.firebase-tools.outputs.version }}
+        run: npm install --global "firebase-tools@${FIREBASE_TOOLS_VERSION}"
+      - run: npm ci
+      # Both suites run in demo- projects: no credentials, nothing leaves the runner.
+      - name: Firestore rules suite
+        run: npm run test:emulator
+      - name: End-to-end suite
+        run: npm run test:e2e
+      - name: Emulator logs
+        if: failure()
+        run: tail -n 200 ./*-debug.log ../*-debug.log || true
+
   web:
     name: web
     runs-on: ubuntu-latest
@@ -40,8 +82,8 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -60,8 +102,8 @@ jobs:
       run:
         working-directory: site
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
