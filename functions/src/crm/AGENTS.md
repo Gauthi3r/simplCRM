@@ -83,7 +83,10 @@ every rule stays testable in plain node.
 
 ## Checks
 
-From `functions/`: `npm run typecheck`, `npm run lint`, `npm test`. The
-Firestore rules suite needs the emulator (and a real Java on `PATH`):
-`npm run test:emulator`. Without the emulator it skips, so `npm test` stays
-self-contained.
+From `functions/`: `npm run typecheck`, `npm run lint`, `npm test`. Two
+suites need the emulators (the Firebase CLI and Java 21 on `PATH`) and skip
+inside `npm test`, so it stays self-contained: `npm run test:emulator` for the
+Firestore rules, and `npm run test:e2e`, which loads `../index.ts` in the
+Functions emulator with `../emulator-config.ts` and drives the triggers, the
+gate and the MCP flow over HTTP (`../e2e/`). A change to what `../index.ts`
+deploys, or to how a trigger or route behaves, should keep that suite passing.

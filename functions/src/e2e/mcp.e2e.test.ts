@@ -30,17 +30,19 @@ import {
   createCustomer,
   ensureOperator,
   portal,
+  postInitialize,
   signIn,
   skipUnlessEmulated,
   startHostingStandIn,
   stopServer,
   waitFor,
+  MCP_ENDPOINT,
   OPERATOR_EMAIL,
 } from "./harness";
 
 const REDIRECT_URL = "http://localhost:53682/callback";
 const CLIENT_NAME = "SimplCRM e2e agent";
-const MCP_URL = new URL(`${ORIGIN}/mcp`);
+const MCP_URL = new URL(MCP_ENDPOINT);
 
 const EIGHT_TOOLS = [
   "crm_add_follow_up",
@@ -110,27 +112,6 @@ function toolJson(result: Awaited<ReturnType<Client["callTool"]>>): Record<strin
   return JSON.parse(content[0].text) as Record<string, unknown>;
 }
 
-/** A bare `initialize` request, as a client sends it first. */
-function initializeBody(): string {
-  return JSON.stringify({
-    jsonrpc: "2.0",
-    id: 1,
-    method: "initialize",
-    params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "raw", version: "1" } },
-  });
-}
-
-async function postMcp(authorization: string | undefined): ReturnType<typeof fetch> {
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    Accept: "application/json, text/event-stream",
-  };
-  if (authorization !== undefined) {
-    headers.Authorization = authorization;
-  }
-  return fetch(MCP_URL, { method: "POST", headers, body: initializeBody() });
-}
-
 describe("an agent connects over MCP, works, and is cut off", { skip: skipUnlessEmulated }, () => {
   let hosting: Server | undefined;
   let operatorToken = "";
@@ -178,14 +159,14 @@ describe("an agent connects over MCP, works, and is cut off", { skip: skipUnless
   });
 
   it("answers a request without a token with 401 and where to authorise", async () => {
-    const anonymous = await postMcp(undefined);
+    const anonymous = await postInitialize(undefined);
     assert.equal(anonymous.status, 401);
     assert.equal(
       anonymous.headers.get("www-authenticate"),
       `Bearer resource_metadata="${ORIGIN}/.well-known/oauth-protected-resource/mcp", scope="crm"`,
     );
 
-    const forged = await postMcp("Bearer not-a-token");
+    const forged = await postInitialize("Bearer not-a-token");
     assert.equal(forged.status, 401);
     assert.match(forged.headers.get("www-authenticate") ?? "", /^Bearer error="invalid_token"/);
   });
@@ -276,7 +257,7 @@ describe("an agent connects over MCP, works, and is cut off", { skip: skipUnless
     );
     assert.equal(revoked.changed, true);
 
-    const withOldToken = await postMcp(`Bearer ${tokens.access_token}`);
+    const withOldToken = await postInitialize(`Bearer ${tokens.access_token}`);
     assert.equal(withOldToken.status, 401);
     assert.match(withOldToken.headers.get("www-authenticate") ?? "", /error="invalid_token"/);
 

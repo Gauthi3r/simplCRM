@@ -196,6 +196,14 @@ the only file that reads the configuration, binds secrets and wires the real ada
 together. This is what lets every rule be unit tested in plain Node with fakes, and why
 `npm test` needs no Firebase project, network or secrets.
 
+The wiring itself is tested end to end: `npm run test:e2e` loads `index.ts` in the
+Firebase Functions emulator, with Auth and Firestore emulated too, and drives the
+triggers, `crmPortalApi`, the daily refresh and the MCP server over real HTTP, the MCP
+part with the official SDK client through the `firebase.json` rewrites. It runs in the
+project `demo-simplcrm-e2e`, the one place where the functions take the test
+configuration in `functions/src/emulator-config.ts` instead of `config.ts`. See
+[CONTRIBUTING.md](../CONTRIBUTING.md#functions).
+
 ## Extension points
 
 ### Adding an activity source

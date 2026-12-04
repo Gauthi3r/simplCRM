@@ -188,6 +188,31 @@ export async function portal<T>(data: unknown, idToken: string): Promise<T> {
   return outcome.result as T;
 }
 
+// ---------- MCP over raw HTTP ----------
+
+export const MCP_ENDPOINT = `${EMULATOR_TEST_ORIGIN}/mcp`;
+
+/** A bare `initialize` request to `/mcp`, as a client sends first, with or without a credential. */
+export async function postInitialize(authorization: string | undefined): ReturnType<typeof fetch> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json, text/event-stream",
+  };
+  if (authorization !== undefined) {
+    headers.Authorization = authorization;
+  }
+  return fetch(MCP_ENDPOINT, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "raw", version: "1" } },
+    }),
+  });
+}
+
 // ---------- a local stand-in for Firebase Hosting ----------
 
 type Rewrite = { source: string; function?: { functionId: string; region?: string }; destination?: string };
@@ -230,7 +255,9 @@ const HOP_HEADERS = new Set([
 /**
  * Serves `EMULATOR_TEST_ORIGIN` the way Hosting serves the web app's origin:
  * the `crm` target's rewrites from `firebase.json`, in order, with function
- * rewrites forwarded to the Functions emulator. Anything that falls through to
+ * rewrites forwarded to the Functions emulator, in the test configuration's
+ * region (a fork's rewrites name its own region, which `../hosting.test` checks
+ * against `../config`). Anything that falls through to
  * the web app gets a placeholder page, since the suite does not build `web/`.
  * The Hosting emulator itself needs a site target in `.firebaserc`, which a
  * fork configures for its own project.
@@ -247,10 +274,6 @@ export async function startHostingStandIn(): Promise<Server> {
       const rewrite = rewrites.find((candidate) => candidate.pattern.test(url.pathname));
       if (rewrite?.function === undefined) {
         res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end("<!doctype html><title>SimplCRM</title>");
-        return;
-      }
-      if ((rewrite.function.region ?? "us-central1") !== REGION) {
-        res.writeHead(502).end(`The rewrite for ${rewrite.source} names region ${rewrite.function.region}.`);
         return;
       }
       const chunks: Buffer[] = [];
