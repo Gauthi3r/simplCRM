@@ -70,6 +70,7 @@ import { useTimeZone } from "@/lib/use-session";
 import { DEFAULT_CUSTOMER_QUERY } from "@/lib/routes";
 import type { CommercialState, CustomerListItem, ProductHealth } from "@/lib/types";
 import { cx } from "@/utils/cx";
+import { usePageTitle } from "@/lib/use-page-title";
 
 const COMMERCIAL_LABELS: Record<CommercialState, string> = {
   signup: "Signed up, no trial",
@@ -369,6 +370,7 @@ function Row({ children, className }: { children: ReactNode; className?: string 
 }
 
 export function GrowthPage() {
+  usePageTitle("Growth");
   // The unfiltered query: the same key Customers uses when nothing is
   // filtered, so the two screens share one cached response.
   const customers = useCustomers(DEFAULT_CUSTOMER_QUERY);

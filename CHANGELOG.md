@@ -6,8 +6,21 @@ All notable changes to SimplCRM are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A hosted demo of the web app with sample data (`web/vercel.json`,
+  [docs/demo.md](docs/demo.md)), with a dismissible notice that the data is invented.
+- Screenshots in the README, regenerated with `npm run screenshots` in `web/`.
+- Root scripts: `npm run check` (and `check:functions`, `check:web`, `check:site`),
+  `npm run demo` and `npm run setup`. The root is still not a workspace.
+- Page titles for every screen of the web app.
+- [`examples/wake-up-receiver/`](examples/wake-up-receiver/): a dependency-free
+  receiver for the morning wake-up.
+
 ### Changed
 
+- The web app loads each screen on demand and splits its vendor code, so the first
+  load no longer carries the charts library.
 - Functions dependencies: `firebase-admin` 14, `firebase-functions` 7 and `stripe` 23,
   which clears every `npm audit` finding in the deployed dependencies. The Stripe
   client now pins API version `2026-11-18.endive`; SimplCRM reads no field that

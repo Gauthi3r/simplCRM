@@ -10,7 +10,8 @@ go through [SECURITY.md](SECURITY.md), not public issues.
 ## The packages
 
 The repository holds three independent npm packages. Each has its own
-`package.json` and lockfile; there is no workspace at the root.
+`package.json` and lockfile; there is no workspace at the root. The root
+`package.json` only holds scripts that run inside each package (see below).
 
 | Folder       | What it is                                                     | Node   |
 | ------------ | -------------------------------------------------------------- | ------ |
@@ -39,6 +40,21 @@ git clone https://github.com/Gauthi3r/simplCRM.git
 cd simplCRM
 nvm use
 ```
+
+### From the repository root
+
+The root `package.json` has no dependencies and is not a workspace. Its scripts `cd`
+into each package and run that package's own commands, so `npm ci` inside a package
+and CI work exactly as before.
+
+| Command | What it does |
+| --- | --- |
+| `npm run setup` | `npm ci` in `functions/`, `web/` and `site/` |
+| `npm run demo` | the web app in demo mode on 127.0.0.1, invented data, no Firebase |
+| `npm run check` | every check CI runs, for all three packages |
+| `npm run check:functions`, `check:web`, `check:site` | the checks for one package |
+
+Never run `npm install` at the root: there is nothing to install there.
 
 ### functions
 
@@ -95,7 +111,10 @@ npm run typecheck
 npm run lint
 npm test
 npm run build:fixture
+npm run screenshots   # after build:fixture: regenerate docs/images
 ```
+
+The hosted demo and its Vercel settings are described in [docs/demo.md](docs/demo.md).
 
 ### site
 
@@ -111,8 +130,9 @@ See [site/README.md](site/README.md) for what the site's checks enforce, and
 
 ## Before you open a pull request
 
-Run the checks for every package you touched. CI runs the same commands
-(`.github/workflows/ci.yml`) on every pull request and on pushes to `main`:
+Run the checks for every package you touched (`npm run check` from the root runs
+them all). CI runs the same commands (`.github/workflows/ci.yml`) on every pull
+request and on pushes to `main`:
 
 - `functions`: `npm run typecheck`, `npm run lint`, `npm test`, and in a job of its own
   `npm run test:emulator` and `npm run test:e2e`

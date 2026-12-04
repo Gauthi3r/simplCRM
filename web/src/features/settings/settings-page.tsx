@@ -38,6 +38,7 @@ import { errorMessage } from "@/lib/errors";
 import { formatDayAndTime } from "@/lib/format";
 import { useTimeZone } from "@/lib/use-session";
 import { useSignOut } from "@/lib/use-sign-out";
+import { usePageTitle } from "@/lib/use-page-title";
 
 /**
  * "All 8 customer records were updated in the last day." / "1 of 8 customer
@@ -67,6 +68,7 @@ export function scheduleText(schedule: string): string {
 }
 
 export function SettingsPage() {
+  usePageTitle("Settings");
   const settings = useSettings();
   const status = useStatus();
   const timeZone = useTimeZone();

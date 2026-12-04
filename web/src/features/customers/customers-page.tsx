@@ -27,6 +27,7 @@ import { useCustomers } from "@/features/customers/use-customers";
 import { useOfflineBoundary } from "@/features/system/offline-page";
 import { buildCustomerSearch, parseCustomerQuery, routes } from "@/lib/routes";
 import type { CustomerQuery } from "@/lib/types";
+import { usePageTitle } from "@/lib/use-page-title";
 
 const SEARCH_DEBOUNCE_MS = 200;
 
@@ -38,6 +39,7 @@ export function CustomersPage() {
     "/customers/:accountId",
   );
   const selectedId = match ? (params?.accountId ?? null) : null;
+  usePageTitle("Customers", selectedId === null);
 
   const query = useMemo(() => parseCustomerQuery(search), [search]);
   const canonicalSearch = buildCustomerSearch(query);

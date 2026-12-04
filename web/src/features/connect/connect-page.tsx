@@ -57,6 +57,7 @@ import { usePortalClient } from "@/lib/portal-client";
 import { portalKeys } from "@/lib/query-client";
 import { parseConnectionRequestId, routes } from "@/lib/routes";
 import type { ConnectionRequest } from "@/lib/types";
+import { usePageTitle } from "@/lib/use-page-title";
 
 const EXPIRED_TITLE = "This request has expired";
 const EXPIRED_DESCRIPTION =
@@ -224,6 +225,7 @@ function HowToConnect() {
 }
 
 export function ConnectPage() {
+  usePageTitle("Connect an Agent");
   const client = usePortalClient();
   const requestId = parseConnectionRequestId(useSearch());
 

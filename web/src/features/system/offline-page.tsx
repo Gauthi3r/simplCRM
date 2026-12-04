@@ -22,6 +22,7 @@ import {
   routes,
   sanitizeReturnPath,
 } from "@/lib/routes";
+import { usePageTitle } from "@/lib/use-page-title";
 
 /**
  * The offline boundary for one screen's query.
@@ -53,6 +54,7 @@ export function useOfflineBoundary(error: unknown): boolean {
 }
 
 export function OfflinePage({ returnTo }: { returnTo?: string } = {}) {
+  usePageTitle("Offline");
   const client = usePortalClient();
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
