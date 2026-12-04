@@ -7,20 +7,27 @@
  *
  * Switching a scenario invalidates every portal key rather than reaching into
  * component state, which is the same path a real data change takes.
+ *
+ * With it comes a small floating notice for visitors of the hosted demo: the
+ * data is invented, and the code is on GitHub. Dismissing it lasts until a
+ * reload, like everything else in the demo.
  */
 
-import { RiFlaskLine } from "@remixicon/react";
+import { RiFlaskLine, RiGithubLine } from "@remixicon/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useLocation } from "wouter";
 
 import { Button } from "@/components/base/buttons/button";
+import { CloseButton } from "@/components/base/buttons/close-button";
+import { LinkButton } from "@/components/base/buttons/link-button";
 import { FormSheet } from "@/components/kit/form-sheet";
 import { HairlineList, ListRow } from "@/components/page";
 import { useFixtureControls } from "@/lib/portal-client";
 import { portalKeys } from "@/lib/query-client";
 import { routes } from "@/lib/routes";
 import type { FixtureControls, FixtureScenario } from "@/lib/types";
+import { cx } from "@/utils/cx";
 
 const SCENARIOS: { value: FixtureScenario; label: string; hint: string }[] = [
   { value: "normal", label: "Normal", hint: "The full demo data." },
@@ -106,8 +113,65 @@ function ToolbarSheet({ controls }: { controls: FixtureControls }) {
   );
 }
 
+const REPOSITORY_URL = "https://github.com/Gauthi3r/simplCRM";
+
+/**
+ * Each screen mounts its own shell, so the dismissal lives at module level
+ * rather than in component state, which would forget it on every navigation.
+ */
+let noticeDismissed = false;
+
+function DemoNotice() {
+  const [dismissed, setDismissed] = useState(noticeDismissed);
+  if (dismissed) return null;
+
+  return (
+    <div
+      data-demo-notice
+      role="note"
+      aria-label="About this demo"
+      className={cx(
+        "fixed z-40 flex h-10 items-center gap-2 rounded-full border border-hairline bg-background-primary-default pr-1.5 pl-4",
+        "text-body-regular text-text-secondary shadow-sm",
+        // Floats above the phone nav, where toasts sit too, and in the
+        // bottom-left corner from 768px, clear of the centred nav pill.
+        "max-md:left-1/2 max-md:-translate-x-1/2 max-md:bottom-[calc(env(safe-area-inset-bottom)+5.25rem)]",
+        "md:bottom-6 md:left-6",
+      )}
+    >
+      <span className="whitespace-nowrap">
+        Sample data<span className="max-md:hidden">, nothing here is real</span>
+      </span>
+      <LinkButton
+        variant="secondary"
+        size="small"
+        href={REPOSITORY_URL}
+        target="_blank"
+        rel="noreferrer"
+        leadingIcon={RiGithubLine}
+        className="text-text-primary"
+      >
+        GitHub
+      </LinkButton>
+      <CloseButton
+        size="sm"
+        aria-label="Dismiss demo notice"
+        onClick={() => {
+          noticeDismissed = true;
+          setDismissed(true);
+        }}
+      />
+    </div>
+  );
+}
+
 export function FixtureToolbar() {
   const controls = useFixtureControls();
 
-  return controls ? <ToolbarSheet controls={controls} /> : null;
+  return controls ? (
+    <>
+      <DemoNotice />
+      <ToolbarSheet controls={controls} />
+    </>
+  ) : null;
 }
