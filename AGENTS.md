@@ -8,7 +8,8 @@ own.
 ## Packages
 
 Three independent npm packages, each with its own lockfile. There is no root workspace;
-run commands inside the folder.
+run commands inside the folder. The root `package.json` has scripts only (`npm run check`,
+`check:functions`, `check:web`, `check:site`, `demo`, `setup`) that `cd` into each package.
 
 | Folder | What | Guide |
 | --- | --- | --- |
@@ -19,7 +20,9 @@ run commands inside the folder.
 Other files: `functions/src/config.ts` (the one file a builder edits), `functions/src/index.ts`
 (deployment shell: exports only), `functions/scripts/` (`set-admin-claim.mjs`,
 `rebuild-projections.mjs`), `firebase.json` (functions codebase and Hosting target `crm`),
-`firestore.rules.example`, `firestore.indexes.json`, `docs/` (builder documentation).
+`firestore.rules.example`, `firestore.indexes.json`, `docs/` (builder documentation, the
+hosted demo in `docs/demo.md`, README images in `docs/images/`), `examples/` (small
+standalone samples, such as a wake-up receiver).
 
 ## Checks
 
