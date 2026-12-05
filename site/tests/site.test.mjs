@@ -35,6 +35,20 @@ test("the page presents a released, open source product", () => {
   assert.match(html, /Get it on GitHub/);
 });
 
+test("search engines get one consistent address and a description that fits", () => {
+  const origin = config.match(/origin: "([^"]+)"/)[1];
+  assert.match(html, new RegExp(`<link rel="canonical" href="${origin}/">`));
+  assert.match(html, new RegExp(`<meta property="og:url" content="${origin}/">`));
+  assert.ok(readFileSync("dist/robots.txt", "utf8").includes(`Sitemap: ${origin}/sitemap.xml`));
+  assert.ok(readFileSync("dist/sitemap.xml", "utf8").includes(`<loc>${origin}/</loc>`));
+  const description = html.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160, `description is ${description.length} characters`);
+  assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1);
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(data["@graph"].map((x) => x["@type"]), ["WebSite", "SoftwareApplication"]);
+  assert.match(readFileSync("dist/404.html", "utf8"), /<meta name="robots" content="noindex">/);
+});
+
 test("nothing in the build loads from another origin", () => {
   for (const f of files("dist").filter((f) => /\.(html|css|js)$/.test(f))) {
     const src = readFileSync(f, "utf8");

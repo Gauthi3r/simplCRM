@@ -8,6 +8,9 @@ All notable changes to SimplCRM are listed here. The format follows
 
 ### Added
 
+- Website: `robots.txt`, `sitemap.xml`, structured data, share-image details and a
+  "page not found" page.
+
 - A hosted demo of the web app with sample data (`web/vercel.json`,
   [docs/demo.md](docs/demo.md)), with a dismissible notice that the data is invented.
 - Screenshots in the README, regenerated with `npm run screenshots` in `web/`.
