@@ -10,9 +10,33 @@ import { beats, nadia, tools, today, counts, latest } from "../data/demo";
 import "../styles/site.css";
 
 const title = "SimplCRM - the CRM that makes your agents proactive";
+// Kept under 160 characters so search results show it whole.
 const description =
-  "The CRM that makes your agents proactive. It fills itself in from your Firebase and Stripe. Your agents read the same data over MCP and come to you with who needs you. Open source.";
+  "The open source CRM that fills itself in from Firebase and Stripe. Your agents read the same data over MCP and come to you with who needs you.";
 const origin = site.origin;
+const imageAlt = "SimplCRM - the CRM that makes your agents proactive";
+
+// What the page is, for search engines. Only facts the page itself states.
+const structured = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${origin}/#site`, url: `${origin}/`, name: site.name, description, inLanguage: "en" },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${origin}/#app`,
+      name: site.name,
+      url: `${origin}/`,
+      description,
+      image: `${origin}/og.png`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      license: "https://opensource.org/license/mit",
+      codeRepository: links.repo,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@type": "Person", name: "Gauthier Collas", url: links.author },
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 const ic = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.split("|").map((p) => `<path d="${p}"/>`).join("")}</svg>`;
 const sections = [
@@ -44,11 +68,19 @@ const tick = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.6 8.4 2.8 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={`${origin}/`} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:image" content={`${origin}/og.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${origin}/og.png`} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <script type="application/ld+json" is:inline set:html={structured} />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <style set:html={`
       @font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(${interUrl}) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -82,7 +114,7 @@ const tick = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.6 8.4 2.8 
         <!-- 1. what it is: the headline, then the app itself, live -->
         <section class="hero" id="top" data-sky-hero>
           <div class="hero__copy">
-            <p class="tag"><span class="chip chip--glass"><i></i>Open source</span><span>Runs in your own Firebase project.</span></p>
+            <p class="tag"><span class="chip chip--glass"><i></i>Open source</span></p>
             <h1>The CRM that makes your agents proactive.</h1>
             <p class="lead">It fills itself in from Firebase and Stripe. Your agents read the same data over MCP, and come to you with who needs you.</p>
             <div class="hero__cta">

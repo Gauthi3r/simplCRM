@@ -1,0 +1,29 @@
+---
+import { site } from "../config";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found - SimplCRM</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0E7A4D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      html { background: #0e7a4d; color: #fff; font: 400 17px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+      h1 { margin: 0 0 10px; font-size: clamp(32px, 6vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
+      p { margin: 0 0 26px; color: rgb(255 255 255 / 76%); }
+      a { display: inline-block; padding: 12px 20px; border-radius: 999px; background: #fff; color: #0b0b0b; font-weight: 500; text-decoration: none; }
+      a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>This page does not exist.</h1>
+      <p>{site.name} has one page, and this is not it.</p>
+      <a href="/">Back to the home page</a>
+    </main>
+  </body>
+</html>
