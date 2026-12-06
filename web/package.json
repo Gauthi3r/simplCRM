@@ -46,5 +46,8 @@
     "vite": "^8.2.2",
     "vitest": "^4.1.11"
   },
+  "overrides": {
+    "@grpc/grpc-js": "^1.13.6"
+  },
   "license": "MIT"
 }

@@ -32,5 +32,8 @@
     "eslint": "^10.16.0",
     "firebase": "^12.18.0",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.13.6"
   }
 }

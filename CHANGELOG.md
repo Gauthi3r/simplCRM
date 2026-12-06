@@ -6,6 +6,12 @@ All notable changes to SimplCRM are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- Pin `@grpc/grpc-js` to a patched release in `functions/` and `web/`. It arrives through
+  the `firebase` client library and is not part of the deployed functions or the browser
+  bundle. `npm audit` now reports nothing in either folder.
+
 ## [0.1.0] - 2026-12-06
 
 The first public release.
